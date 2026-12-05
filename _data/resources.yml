@@ -8,3 +8,12 @@
 #   status_zh: 预印本
 #   url: /files/paper.pdf
 []
+- kind: cv
+  title_en: Curriculum Vitae (PDF)
+  title_zh: 个人简历（PDF）
+  url: /files/cv.pdf
+
+- kind: cv
+  title_en: Research Overview (PDF)
+  title_zh: 研究概述（PDF）
+  url: /files/ro.pdf
