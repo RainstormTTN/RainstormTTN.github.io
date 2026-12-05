@@ -1,0 +1,12 @@
+{% assign entries = site.posts | where: 'lang', page.lang %}
+{% if include.theme %}{% assign entries = entries | where: 'theme', include.theme %}{% endif %}
+{% if entries.size > 0 %}
+<ul class="entries">
+{% assign max_entries = include.limit | default: entries.size %}
+{% for post in entries limit:max_entries %}
+<li><div class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div><div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>{% assign t = site.data.themes | where: 'id', post.theme | first %}{% if t %} · {% if page.lang == 'zh' %}{{ t.zh }}{% else %}{{ t.en }}{% endif %}{% endif %}{% if post.status %} · {{ post.status | escape }}{% endif %}</div>{% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">{% if page.lang == 'zh' %}暂未发布文章。{% else %}No posts published yet.{% endif %}</p>
+{% endif %}

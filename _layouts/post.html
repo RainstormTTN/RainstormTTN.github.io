@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="post">
+<header><p class="eyebrow">{% assign t = site.data.themes | where: 'id', page.theme | first %}{% if t %}<a href="{% if page.lang == 'zh' %}{{ '/zh/research/' | append: t.id | append: '/' | relative_url }}{% else %}{{ '/research/' | append: t.id | append: '/' | relative_url }}{% endif %}">{% if page.lang == 'zh' %}{{ t.zh }}{% else %}{{ t.en }}{% endif %}</a> · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time></p>
+<h1>{{ page.title | escape }}</h1>
+{% if page.status %}<p class="meta">{{ page.status | escape }}</p>{% endif %}
+{% assign translations = site.posts | where: 'translation_key', page.translation_key %}
+{% if page.translation_key %}{% assign count = translations | size %}{% if count < 2 %}<p class="meta">{% if page.lang == 'zh' %}英文译文暂未发布。{% else %}Chinese version not yet available.{% endif %}</p>{% endif %}{% endif %}
+</header>
+{{ content }}
+</article>
+<p class="back"><a href="{% if page.lang == 'zh' %}{{ '/zh/blog/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">{% if page.lang == 'zh' %}← 返回博客{% else %}← Back to blog{% endif %}</a></p>

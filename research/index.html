@@ -1,0 +1,16 @@
+---
+layout: page
+title: Research
+lang: en
+section: research/
+permalink: /research/
+alternate: /zh/research/
+---
+
+
+<p>These three themes form the framework of my current and prospective research. The descriptions below distinguish research interests from established results.</p>
+<div class="theme-list">
+{% for t in site.data.themes %}
+<section><h3><a href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">{{ t.en }}</a></h3><p class="question">{{ t.question_en }}</p><p>{{ t.desc_en }}</p></section>
+{% endfor %}
+</div>

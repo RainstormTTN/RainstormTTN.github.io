@@ -1,0 +1,8 @@
+{% assign entries = site.data.resources | where: 'kind', include.kind %}
+{% if include.theme %}{% assign entries = entries | where: 'theme', include.theme %}{% endif %}
+{% if entries.size > 0 %}
+<ul class="entries">{% for entry in entries %}<li>
+{% if page.lang == 'zh' %}{% assign title = entry.title_zh | default: entry.title_en %}{% assign status = entry.status_zh | default: entry.status_en %}{% assign description = entry.description_zh %}{% else %}{% assign title = entry.title_en | default: entry.title_zh %}{% assign status = entry.status_en %}{% assign description = entry.description_en %}{% endif %}
+{% if entry.url %}{% assign prefix = entry.url | slice: 0, 1 %}<a href="{% if prefix == '/' %}{{ entry.url | relative_url }}{% else %}{{ entry.url | escape }}{% endif %}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}
+{% if status %}<div class="meta">{{ status | escape }}</div>{% endif %}{% if description %}<p>{{ description | escape }}</p>{% endif %}</li>{% endfor %}</ul>
+{% else %}<p class="empty">{% if page.lang == 'zh' %}暂未添加公开文档。{% else %}No public documents listed yet.{% endif %}</p>{% endif %}

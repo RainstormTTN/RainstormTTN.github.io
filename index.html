@@ -1,0 +1,19 @@
+---
+layout: default
+title: Home
+lang: en
+section: ''
+permalink: /
+alternate: /zh/
+---
+
+<p>I am an undergraduate student in mathematics at Fudan University. My interests lie in mathematical logic and the foundations of mathematics. My research is organized around three interconnected themes: Expressibility, Strength, and Universes.</p>
+<h2>Research themes</h2>
+<div class="theme-list">
+{% for t in site.data.themes %}
+<section><h3><a href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">{{ t.en }}</a></h3><p class="question">{{ t.question_en }}</p><p>{{ t.desc_en }}</p></section>
+{% endfor %}
+</div>
+<h2>Recent posts</h2>
+{% include post-list.html limit=5 %}
+<p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>

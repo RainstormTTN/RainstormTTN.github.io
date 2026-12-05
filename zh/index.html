@@ -1,0 +1,19 @@
+---
+layout: default
+title: 首页
+lang: zh
+section: ''
+permalink: /zh/
+alternate: /
+---
+
+<p>我目前是复旦大学数学专业本科生，主要兴趣是数理逻辑与数学基础。我的研究围绕三个相互联系的方向展开：可表达性（Expressibility）、公理强度（Strength）与数学宇宙（Universes）。</p>
+<h2>研究纲领</h2>
+<div class="theme-list">
+{% for t in site.data.themes %}
+<section><h3><a href="{{ '/zh/research/' | append: t.id | append: '/' | relative_url }}">{{ t.zh }} · {{ t.en }}</a></h3><p class="question">{{ t.question_zh }}</p><p>{{ t.desc_zh }}</p></section>
+{% endfor %}
+</div>
+<h2>近期文章</h2>
+{% include post-list.html limit=5 %}
+<p><a href="{{ '/zh/blog/' | relative_url }}">全部文章 →</a></p>

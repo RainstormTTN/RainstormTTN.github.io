@@ -1,0 +1,21 @@
+- id: expressibility
+  en: Expressibility
+  zh: 可表达性
+  question_en: What can be expressed?
+  question_zh: 数学结构能够表达什么？
+  desc_en: Definability, decidability, finite model theory, automata, and interpretability degrees.
+  desc_zh: 可定义性、可判定性、有限模型论、自动机与可解释度论。
+- id: strength
+  en: Strength
+  zh: 公理强度
+  question_en: What must be assumed?
+  question_zh: 数学定理需要假设什么？
+  desc_en: Weak set theories, proof theory, and reverse mathematics for finite and countable mathematics.
+  desc_zh: 弱集合论、证明论，以及有限数学与可数数学的集合论式反推数学。
+- id: universes
+  en: Universes
+  zh: 数学宇宙
+  question_en: What can exist?
+  question_zh: 数学世界本身可以是什么样的？
+  desc_en: Foundations of set theory, alternative conceptions of set, forcing, inner models, and large cardinals.
+  desc_zh: 集合论基础、替代集合观、力迫法、内模型与大基数。

@@ -1,0 +1,21 @@
+title: Junhong Chen
+url: https://junhongchen.github.io
+baseurl: ""
+markdown: kramdown
+kramdown:
+  math_engine: mathjax
+  input: GFM
+permalink: /blog/:year/:month/:day/:title/
+future: false
+exclude:
+  - README.md
+  - templates
+  - Gemfile
+  - Gemfile.lock
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en

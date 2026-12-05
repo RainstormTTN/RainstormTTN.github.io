@@ -1,0 +1,10 @@
+# Add public resources here. Only list documents that you intend to share.
+# Example (remove # to activate after uploading a real file):
+# - kind: papers
+#   theme: strength
+#   title_en: A paper title
+#   title_zh: 论文标题
+#   status_en: Preprint
+#   status_zh: 预印本
+#   url: /files/paper.pdf
+[]

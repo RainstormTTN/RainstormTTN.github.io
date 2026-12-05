@@ -1,0 +1,18 @@
+---
+layout: page
+title: Blog
+lang: en
+section: blog/
+permalink: /blog/
+alternate: /zh/blog/
+---
+
+<p>Research ideas, mathematical questions, short results, reading notes, and reflections on foundations. Posts are written in Chinese; English translations are added when available. Work in progress is distinguished from established results.</p>
+<h2>By theme</h2>
+<div class="theme-list">
+{% for t in site.data.themes %}
+<section><h3><a href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">{{ t.en }}</a></h3><p class="question">{{ t.question_en }}</p><p>{{ t.desc_en }}</p></section>
+{% endfor %}
+</div>
+<h2>All posts</h2>
+{% include post-list.html %}
